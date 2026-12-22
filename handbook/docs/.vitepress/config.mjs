@@ -12,7 +12,7 @@ export default {
    for (const kind of ['html_block', 'html_inline']) {
     const render = md.renderer.rules[kind]
     md.renderer.rules[kind] = (...args) => render(...args).replace(
-     /(<(?:iframe|video)\b[^>]*?\ssrc=["'])(\/(?!\/)[^"']*)/gi,
+     /(<iframe\b[^>]*?\ssrc=["'])(\/(?!\/)[^"']*)/gi,
      (_, prefix, url) => prefix + (url.startsWith(base) ? url : base + url.slice(1))
     )
    }
