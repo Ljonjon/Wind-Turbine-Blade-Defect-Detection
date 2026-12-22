@@ -20,7 +20,8 @@ export default {
  },
  title:"叶片检测手册",description:"从一张真实叶片照片开始",lang:"zh-CN",
  themeConfig:{
-  nav:[link('快速开始','/start'),link('开发者','/architecture'),link('排错','/faq'),link('v1.1','/sources')],
+  nav:[link('快速开始','/start'),link('开发者','/architecture'),link('排错','/faq'),link('v1.1.1','/sources'),link('下载','https://github.com/Ljonjon/Wind-Turbine-Blade-Defect-Detection/releases/latest')],
+  socialLinks:[{icon:'github',link:'https://github.com/Ljonjon/Wind-Turbine-Blade-Defect-Detection',ariaLabel:'GitHub 项目仓库'}],
   sidebar:groups.map(([text,g])=>({text,items:Object.entries(g).map(([name,title])=>link(title,name==='index'?'/':'/'+name))})),
   outline:{label:"本页导读",level:[2,3]},search:{
    provider:"local",
