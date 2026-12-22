@@ -4,16 +4,14 @@
 
 ## 1　先试在线示例
 
-**BladeKit 1.1 完整运行包暂未公开发布。** 无需安装即可[切换预测框与人工标注](./readout)、[试用坐标工具](./interactive)或[调整冲蚀门槛](./review)。GitHub 自动生成的源码压缩包不能替代完整运行包。
+[下载 BladeKit 1.1 源码与离线手册](https://github.com/Ljonjon/Wind-Turbine-Blade-Defect-Detection/releases/download/v1.1.0/BladeKit-1.1-source.zip) · [SHA256](https://github.com/Ljonjon/Wind-Turbine-Blade-Defect-Detection/releases/download/v1.1.0/BladeKit-1.1-source.zip.sha256)。公开包提供代码、五张样例及预测结果，权重需另行取得授权。无需安装即可[查看检测结果](./readout)、[导入坐标](./interactive)或[调整冲蚀门槛](./review)。
 
-已取得完整包的读者可继续下列本地操作。
-
-右键 ZIP → 全部解压。建议解压到 `C:\Blade`，再双击里面的 `BladeKit`。如果已拿到完整包，从解压开始即可。
+解压后进入 BladeKit 目录。没有模型时可用 Python 3.11 运行 `python blade.py coords`。下面的推理步骤需要把五类模型放到 `models/best.pt`。
 
 | 现在应该能找到 | 用处 |
 |---|---|
 | `predict.py` 与 `requirements-light.txt` | 运行检测、安装依赖 |
-| `models\best.pt` | 五类检测权重 |
+| `models\best.pt` | 五类检测权重（自行提供） |
 | `samples\images\crack.jpg` | 首页的裂纹照片 |
 | `手册.html` | 双击离线阅读 |
 
@@ -63,7 +61,7 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe predict.py --reference
 ~~~
 
-参考模式会校验内置权重，只使用默认参数。程序默认读取 `samples\images\crack.jpg`。看到 `Output:` 后面跟着一个文件夹路径，等程序结束再打开。CPU 运行时可能需要等待。
+参考模式会校验你放入 models/best.pt 的配套权重，只使用默认参数。程序默认读取 `samples\images\crack.jpg`。看到 `Output:` 后面跟着一个文件夹路径，等程序结束再打开。CPU 运行时可能需要等待。
 
 ## 5　找到结果
 

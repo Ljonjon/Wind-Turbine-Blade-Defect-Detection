@@ -1,7 +1,20 @@
 # Wind Turbine Blade Defect Detection
 
-[在线手册](https://ljonjon.github.io/Wind-Turbine-Blade-Defect-Detection/)
+## BladeKit 1.1 · 风机叶片缺陷检测手册
 
+[在线手册](https://ljonjon.github.io/Wind-Turbine-Blade-Defect-Detection/) · [v1.1.0 发布页](https://github.com/Ljonjon/Wind-Turbine-Blade-Defect-Detection/releases/tag/v1.1.0) · [下载源码、样例与离线手册（不含权重）](https://github.com/Ljonjon/Wind-Turbine-Blade-Defect-Detection/releases/download/v1.1.0/BladeKit-1.1-source.zip) · [SHA256](https://github.com/Ljonjon/Wind-Turbine-Blade-Defect-Detection/releases/download/v1.1.0/BladeKit-1.1-source.zip.sha256)
+
+BladeKit 面向叶片近照的辅助检查：YOLO11l 定位腐蚀、裂纹、漏油、针孔和表面损伤；ConvNeXt-Base 独立进行整图冲蚀筛查。在线手册结合五张真实验证图的保存预测、标注对照和交互工具（不在浏览器运行模型）。五张示例不代表整体检测精度。
+
+![裂纹原图与检测结果](handbook/docs/public/flow.png)
+
+- [BladeKit 源码和使用说明](BladeKit/README.md)；文档源码位于 [handbook](handbook/docs)，历史实验保留在原目录。
+- 下载正式附件后解压，进入 `BladeKit`，双击 `手册.html` 可离线阅读。没有模型也可使用已保存的预测与统计。
+- 在自己的图片上运行推理前，需要自行取得授权的匹配权重；本公开版本**不包含权重和完整训练集**。数据来源、许可证边界见 [第三方声明](BladeKit/THIRD_PARTY_NOTICES.md)。
+
+## 历史实验（另一组六类标签）
+
+下列历史实验使用独立的 blade_2 数据与标签。98.14% 为 269 张独立测试图像的 ConvNeXt 冲蚀分类准确率，不是新版五类 YOLO 定位精度。
 
 两阶段风力发电机叶片缺陷检测项目。第一阶段使用 YOLO11 定位六类缺陷，第二阶段使用 ConvNeXt-Base 对 Erosion 进行二分类精炼。
 

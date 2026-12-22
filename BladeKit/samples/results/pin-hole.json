@@ -1,0 +1,21 @@
+{
+  "image": "pin-hole.jpg",
+  "height_width": [
+    640,
+    640
+  ],
+  "count": 1,
+  "boxes": [
+    {
+      "class_id": 3,
+      "name": "pin hole",
+      "confidence": 0.76955,
+      "xyxy": [
+        191.992,
+        286.584,
+        245.64,
+        340.607
+      ]
+    }
+  ]
+}

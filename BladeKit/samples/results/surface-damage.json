@@ -1,0 +1,21 @@
+{
+  "image": "surface-damage.jpg",
+  "height_width": [
+    640,
+    640
+  ],
+  "count": 1,
+  "boxes": [
+    {
+      "class_id": 4,
+      "name": "surface damage",
+      "confidence": 0.68021,
+      "xyxy": [
+        230.365,
+        198.309,
+        391.597,
+        393.592
+      ]
+    }
+  ]
+}

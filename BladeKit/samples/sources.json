@@ -1,0 +1,192 @@
+[
+  {
+    "image": "corrosion.jpg",
+    "height_width": [
+      640,
+      640
+    ],
+    "count": 1,
+    "boxes": [
+      {
+        "class_id": 0,
+        "name": "corrosion",
+        "confidence": 0.80012,
+        "xyxy": [
+          137.041,
+          0.594,
+          497.419,
+          640.0
+        ]
+      }
+    ],
+    "cn": "腐蚀",
+    "file": "125_280_1024_1536_640_640_0_5184_3888_jpg.rf.c7415e89fe081c494791dd1f29862568.jpg",
+    "gt": [
+      [
+        0,
+        [
+          182.75,
+          0.0,
+          474.25,
+          640.0
+        ]
+      ]
+    ]
+  },
+  {
+    "image": "crack.jpg",
+    "height_width": [
+      640,
+      640
+    ],
+    "count": 1,
+    "boxes": [
+      {
+        "class_id": 1,
+        "name": "crack",
+        "confidence": 0.81012,
+        "xyxy": [
+          265.402,
+          212.527,
+          396.722,
+          397.01
+        ]
+      }
+    ],
+    "cn": "裂纹",
+    "file": "37_PNG_jpg.rf.be7567b620a53cb804b849ea733cf9d8.jpg",
+    "gt": [
+      [
+        1,
+        [
+          271.75,
+          203.5,
+          389.25,
+          398.5
+        ]
+      ]
+    ]
+  },
+  {
+    "image": "oil-leakage.jpg",
+    "height_width": [
+      640,
+      640
+    ],
+    "count": 2,
+    "boxes": [
+      {
+        "class_id": 2,
+        "name": "oil leakage",
+        "confidence": 0.81878,
+        "xyxy": [
+          331.071,
+          320.787,
+          390.376,
+          421.332
+        ]
+      },
+      {
+        "class_id": 3,
+        "name": "pin hole",
+        "confidence": 0.62756,
+        "xyxy": [
+          314.543,
+          120.895,
+          337.119,
+          150.796
+        ]
+      }
+    ],
+    "cn": "漏油",
+    "file": "B-79_01_jpg.rf.052d7602590ef4256106dde8101092d7.jpg",
+    "gt": [
+      [
+        3,
+        [
+          316.0,
+          118.0,
+          333.0,
+          156.0
+        ]
+      ],
+      [
+        2,
+        [
+          340.25,
+          326.75,
+          384.75,
+          419.25
+        ]
+      ]
+    ]
+  },
+  {
+    "image": "pin-hole.jpg",
+    "height_width": [
+      640,
+      640
+    ],
+    "count": 1,
+    "boxes": [
+      {
+        "class_id": 3,
+        "name": "pin hole",
+        "confidence": 0.76955,
+        "xyxy": [
+          191.992,
+          286.584,
+          245.64,
+          340.607
+        ]
+      }
+    ],
+    "cn": "针孔",
+    "file": "32_PNG_jpg.rf.28bbc83189cef7bf4ce15f650f934f65.jpg",
+    "gt": [
+      [
+        3,
+        [
+          187.0,
+          295.0,
+          247.0,
+          333.0
+        ]
+      ]
+    ]
+  },
+  {
+    "image": "surface-damage.jpg",
+    "height_width": [
+      640,
+      640
+    ],
+    "count": 1,
+    "boxes": [
+      {
+        "class_id": 4,
+        "name": "surface damage",
+        "confidence": 0.68021,
+        "xyxy": [
+          230.365,
+          198.309,
+          391.597,
+          393.592
+        ]
+      }
+    ],
+    "cn": "表面损伤",
+    "file": "24_jpg.rf.b8b9b11e9b42efdbf014186f404f7b3d.jpg",
+    "gt": [
+      [
+        4,
+        [
+          227.25,
+          219.0,
+          403.75,
+          392.0
+        ]
+      ]
+    ]
+  }
+]

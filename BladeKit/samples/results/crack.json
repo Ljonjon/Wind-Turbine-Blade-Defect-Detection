@@ -1,0 +1,21 @@
+{
+  "image": "crack.jpg",
+  "height_width": [
+    640,
+    640
+  ],
+  "count": 1,
+  "boxes": [
+    {
+      "class_id": 1,
+      "name": "crack",
+      "confidence": 0.81012,
+      "xyxy": [
+        265.402,
+        212.527,
+        396.722,
+        397.01
+      ]
+    }
+  ]
+}

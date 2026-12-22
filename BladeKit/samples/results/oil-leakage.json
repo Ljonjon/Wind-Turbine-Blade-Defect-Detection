@@ -1,0 +1,32 @@
+{
+  "image": "oil-leakage.jpg",
+  "height_width": [
+    640,
+    640
+  ],
+  "count": 2,
+  "boxes": [
+    {
+      "class_id": 2,
+      "name": "oil leakage",
+      "confidence": 0.81878,
+      "xyxy": [
+        331.071,
+        320.787,
+        390.376,
+        421.332
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "pin hole",
+      "confidence": 0.62756,
+      "xyxy": [
+        314.543,
+        120.895,
+        337.119,
+        150.796
+      ]
+    }
+  ]
+}

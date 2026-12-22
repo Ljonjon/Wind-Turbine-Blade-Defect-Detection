@@ -2,7 +2,7 @@
 
 ## 下载后看不到 predict.py
 
-先右键解压，再逐层打开目录。看到 `models`、`samples` 和 `predict.py` 后再打开 PowerShell。GitHub 自动生成的源码包不能替代完整运行包。没有完整包时可先[在线查看检测示例](./readout)。
+按[快速开始](./start)下载 Release 附件，解压后进入 BladeKit 文件夹。公开附件不含模型。
 
 ## 找不到 py 或 python.exe
 
@@ -14,7 +14,7 @@
 
 ## pip check 通过，为什么 torch._C 仍然报 DLL 错误？
 
-`pip check` 只检查依赖版本是否兼容。用同一环境执行 `.\.venv\Scripts\python.exe -c "import torch"` 才能确认运行库能否加载。遇到 DLL 错误时，检查 Python 是否为 64 位及对应的 Visual C++ 运行库，并在较短路径的独立环境重试。已有完整包的读者也可先按[快速开始](./start)用 `predict.py --reference` 运行轻量示例，无需导入 PyTorch。
+`pip check` 只检查依赖版本是否兼容。用同一环境执行 `.\.venv\Scripts\python.exe -c "import torch"` 才能确认运行库能否加载。遇到 DLL 错误时，检查 Python 是否为 64 位及对应的 Visual C++ 运行库，并在较短路径的独立环境重试。已有授权检测权重的读者也可先按[快速开始](./start)用 `predict.py --reference` 运行轻量示例，无需导入 PyTorch。
 
 ## 找不到模型或图片
 

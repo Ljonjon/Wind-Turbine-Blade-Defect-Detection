@@ -1,0 +1,21 @@
+{
+  "image": "corrosion.jpg",
+  "height_width": [
+    640,
+    640
+  ],
+  "count": 1,
+  "boxes": [
+    {
+      "class_id": 0,
+      "name": "corrosion",
+      "confidence": 0.80012,
+      "xyxy": [
+        137.041,
+        0.594,
+        497.419,
+        640.0
+      ]
+    }
+  ]
+}
