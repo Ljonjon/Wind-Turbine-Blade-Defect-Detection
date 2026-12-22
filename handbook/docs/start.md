@@ -4,14 +4,14 @@
 
 ## 1　先试在线示例
 
-[下载 BladeKit 1.1 源码与离线手册](https://github.com/Ljonjon/Wind-Turbine-Blade-Defect-Detection/releases/download/v1.1.0/BladeKit-1.1-source.zip) · [SHA256](https://github.com/Ljonjon/Wind-Turbine-Blade-Defect-Detection/releases/download/v1.1.0/BladeKit-1.1-source.zip.sha256)。公开包提供代码、五张样例及预测结果，权重需另行取得授权。无需安装即可[查看检测结果](./readout)、[导入坐标](./interactive)或[调整冲蚀门槛](./review)。
+[下载 v1.1.1 完整包（含两份权重）](https://github.com/Ljonjon/Wind-Turbine-Blade-Defect-Detection/releases/download/v1.1.1/BladeKit-1.1.zip) · [完整包 SHA256](https://github.com/Ljonjon/Wind-Turbine-Blade-Defect-Detection/releases/download/v1.1.1/BladeKit-1.1.zip.sha256) · [无权重源码版](https://github.com/Ljonjon/Wind-Turbine-Blade-Defect-Detection/releases/download/v1.1.1/BladeKit-1.1-source.zip) · [源码版 SHA256](https://github.com/Ljonjon/Wind-Turbine-Blade-Defect-Detection/releases/download/v1.1.1/BladeKit-1.1-source.zip.sha256)。完整包含代码、样例和两份模型权重；源码版不含权重。两种包均不含 Python、第三方依赖或完整训练集。无需安装即可[查看检测结果](./readout)、[导入坐标](./interactive)或[调整冲蚀门槛](./review)。
 
-解压后进入 BladeKit 目录。没有模型时可用 Python 3.11 运行 `python blade.py coords`。下面的推理步骤需要把五类模型放到 `models/best.pt`。
+解压后进入 BladeKit 目录。没有模型时可用 Python 3.11 运行 `python blade.py coords`。完整包可直接找到 `models/best.pt`。如果下载的是源码版，先从完整包取得对应模型文件。
 
 | 现在应该能找到 | 用处 |
 |---|---|
 | `predict.py` 与 `requirements-light.txt` | 运行检测、安装依赖 |
-| `models\best.pt` | 五类检测权重（自行提供） |
+| `models\best.pt` | 五类检测权重（完整包已含） |
 | `samples\images\crack.jpg` | 首页的裂纹照片 |
 | `手册.html` | 双击离线阅读 |
 
@@ -61,7 +61,7 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe predict.py --reference
 ~~~
 
-参考模式会校验你放入 models/best.pt 的配套权重，只使用默认参数。程序默认读取 `samples\images\crack.jpg`。看到 `Output:` 后面跟着一个文件夹路径，等程序结束再打开。CPU 运行时可能需要等待。
+参考模式会校验 models/best.pt 的配套权重，只使用默认参数。程序默认读取 `samples\images\crack.jpg`。看到 `Output:` 后面跟着一个文件夹路径，等程序结束再打开。CPU 运行时可能需要等待。
 
 ## 5　找到结果
 

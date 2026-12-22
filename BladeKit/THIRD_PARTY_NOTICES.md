@@ -11,7 +11,7 @@ When redistributing the dataset, retain the attribution above and comply with CC
 
 ## Ultralytics YOLO
 
-The training and inference scripts use the `ultralytics` package and the YOLO11 model family. Review the Ultralytics licensing terms before choosing a license for this repository:
+The training and inference scripts use the `ultralytics` package and the YOLO11 model family. Ultralytics 8.3.249 and the YOLO-derived task checkpoint are distributed under the applicable AGPL-3.0 terms; see LICENSE and LICENSE-SCOPE.md:
 
 - https://github.com/ultralytics/ultralytics
 - https://www.ultralytics.com/license
@@ -20,4 +20,4 @@ The training and inference scripts use the `ultralytics` package and the YOLO11 
 
 Five-class examples: 1111-gzfxi, [new-fans-defect v2](https://universe.roboflow.com/1111-gzfxi/new-fans-defect/dataset/2), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Images are cropped, resized or annotated for illustration. See samples/sources.json in BladeKit.
 
-[Ultralytics licensing](https://www.ultralytics.com/license) describes AGPL-3.0 and enterprise options. [timm](https://github.com/huggingface/pytorch-image-models/blob/main/LICENSE) has separate terms. Dataset and library licenses alone do not establish redistribution rights for these checkpoints.
+[Ultralytics licensing](https://www.ultralytics.com/license) describes AGPL-3.0 and enterprise options. [timm](https://github.com/huggingface/pytorch-image-models/blob/main/LICENSE) has separate terms. The maintainer confirms both task checkpoints were trained by him. The original ConvNeXt-Base pretrained checkpoint has Apache-2.0 license metadata (https://huggingface.co/timm/convnext_base.fb_in1k); the task classifier has a changed two-class head and fine-tuned parameters. Upstream model and library licenses/notices remain applicable. See models/README.md and LICENSE-SCOPE.md.

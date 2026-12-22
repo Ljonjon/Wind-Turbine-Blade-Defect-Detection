@@ -8,9 +8,9 @@ import hashlib
 from PIL import Image, ImageOps
 from boxes import convert
 file = Path(__file__).resolve().parent/'models/best.pt'
-SHA='4b03d0c897e411f9109ca8c81a13712d3ed0b52533becc9755ad2b2e41ccc7d3'
+SHA='69881c2702aea9f2725ac12a7afc8fe0aefd4240acdff20c3819e0b364d2b233'
 payload=file.read_bytes()
-if hashlib.sha256(payload).hexdigest()!=SHA:raise ValueError('Reference engine needs original weights')
+if hashlib.sha256(payload).hexdigest()!=SHA:raise ValueError('Reference engine needs the v1.1.1 release weights')
 z=zipfile.ZipFile(io.BytesIO(payload))
 del payload
 class Mod:pass
