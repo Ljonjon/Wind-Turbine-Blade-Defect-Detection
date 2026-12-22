@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>叶片检测手册</title>
+<style>
+*{box-sizing:border-box}html{--bg:#fff;--soft:#f6f6f8;--line:#e3e4e9;--ink:#30323a;--muted:#656c79;--blue:#315ebb;--hover:#e8eefb;--panel:clamp(240px,19vw,295px);scroll-padding-top:88px}html.dark{--bg:#1b1b1f;--soft:#24252a;--ink:#dfdfe8;--line:#383942;--muted:#acb3c1;--blue:#9dbaff;--hover:#283349;color-scheme:dark}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}a{color:var(--blue);text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);padding:4px 11px;border-radius:6px;background:var(--soft);font-size:13px}button:hover,nav a:hover{color:var(--blue)}header{position:sticky;top:0;z-index:5;height:65px;display:flex;align-items:center;border-bottom:1px solid var(--line);background:var(--bg)}header>a{background:var(--soft);width:var(--panel);height:100%;padding:0 28px;display:flex;align-items:center;font-size:18px;font-weight:700;color:var(--ink)}
+.top{display:flex;align-items:center;gap:24px;padding:0 32px;flex:1;font-size:14px}.top a{color:var(--ink)}.top a:hover{color:var(--blue)}.top small{color:var(--muted)}#search{margin-right:auto;display:flex;align-items:center;gap:12px;height:36px}.top kbd{font:12px system-ui;color:var(--muted);border:1px solid var(--line);padding:1px 5px;border-radius:4px}
+nav{position:fixed;left:0;top:65px;bottom:0;width:var(--panel);background:var(--soft);padding:0 24px 60px;overflow:auto;font-size:14px}nav a,nav strong{display:block;padding:4px 10px;color:var(--muted)}nav strong{color:var(--ink);padding-top:15px;margin-top:13px;border-top:1px solid var(--line);padding-bottom:6px}nav strong:first-child{border:0;margin-top:6px}nav .active{color:var(--blue);background:var(--hover);border-radius:6px;font-weight:600}
+.layout{margin-left:var(--panel);display:grid;grid-template-columns:minmax(0,730px) 193px;justify-content:center;gap:clamp(35px,5vw,92px);padding:42px 42px 95px}main{min-width:0}.crumb{color:var(--muted);font-size:13px;margin:0 0 10px}h1{font-size:32px;line-height:1.38;letter-spacing:-.025em;margin:0 0 16px}h2{font-size:23px;line-height:1.4;margin:32px 0 16px;border-top:1px solid var(--line);padding-top:23px}p{margin:14px 0}article a{text-decoration:underline;text-underline-offset:4px}aside{align-self:start;position:sticky;top:109px;padding-left:17px;border-left:1px solid var(--line);font-size:13px}aside a{display:block;margin-top:8px;color:var(--muted)}aside a:hover,aside .here{color:var(--blue)}
+code{font:14px/1.75 Consolas,monospace;background:var(--soft);color:var(--blue);padding:2px 5px;border-radius:4px}pre{max-width:100%;border-radius:9px;overflow:auto;background:var(--soft);padding:39px 18px 18px;margin:0}pre code{color:var(--ink);padding:0}div.snippet{position:relative;margin:16px 0}div.snippet button{position:absolute;top:6px;right:8px;color:var(--blue);background:var(--bg);padding:2px 9px}table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;font-size:14px}td,th{border:1px solid var(--line);padding:9px 13px}th{background:var(--soft);text-align:left;white-space:nowrap}tr:nth-child(even){background:var(--soft)}img,video{max-width:100%}iframe{display:block}details{margin:14px 0}summary{cursor:pointer;color:var(--blue)}li{margin:6px 0}footer{border-top:1px solid var(--line);margin-top:34px;padding-top:15px;font-size:13px;color:var(--muted)}
+dialog{padding:16px;border:1px solid var(--line);border-radius:13px;width:min(610px,92vw);background:var(--bg);color:inherit;max-height:78vh}dialog::backdrop{background:#0d1a3559}dialog input{width:100%;padding:9px 15px;border-radius:7px;border:1px solid var(--line);background:var(--soft);margin:10px 0}dialog button{float:right}#results a{padding:10px;display:block;border-bottom:1px solid var(--line)}#results a:hover{background:var(--soft)}#results small{color:var(--muted);display:block}#menu,#guide{display:none}
+@media(max-width:1190px){aside{display:none}.layout{grid-template-columns:minmax(0,760px)}#guide{display:block}.top small{display:none}}
+@media(max-width:900px){nav{display:none;z-index:4;width:min(310px,87vw);box-shadow:4px 12px 26px #13294025}nav.open{display:block}.layout{margin:0;padding:30px 20px 60px}header>a{padding:0 14px;width:auto;background:none;font-size:16px}.top{padding:0 12px 0 0;gap:7px;justify-content:end}#menu{display:block}.top a,.top kbd,.top small{display:none}#search{margin:0}.top button{padding:4px 8px;font-size:12px}h1{font-size:26px}h2{font-size:21px}ol,ul{padding-left:23px}iframe[title="矩形框交互练习"]{height:850px!important}td{min-width:95px}}
+@media(max-width:540px){#search{font-size:0;gap:0}#search:after{content:'搜索';font-size:12px}header>a{font-size:15px;padding:0 10px}.top{gap:4px;padding-right:6px}.top button{padding:3px 6px}}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:28px;border-top:1px solid var(--line);padding-top:18px}.pager a{font-size:14px}
+iframe.gallery,iframe.review,iframe.lab{border:0;width:100%;border-radius:12px;display:block}
+iframe.gallery{height:620px}iframe.review{height:1000px}iframe.lab{height:625px}
+@media(max-width:700px){iframe.gallery{height:865px}iframe.review{height:1080px}iframe.lab{height:915px}}
+article img,.vp-doc img,video{display:block;width:100%;border-radius:9px}
+article[hidden]{display:none!important}
+</style>
+<header><a href="#index">叶片检测手册</a><div class="top"><button id="menu">目录</button><button id="search">搜索文档 <kbd>Ctrl K</kbd></button><a href="#start">快速开始</a><a href="#architecture">开发者</a><a href="#faq">排错</a><small>v1.1</small><button id="guide">导读</button><button id="theme" aria-label="切换手册主题">深色</button></div></header>
+<nav>NAVIGATION</nav><div class="layout"><main>CONTENT<footer>叶片检测手册　·　1.1　/　离线手册</footer></main><aside><b>本页导读</b><div id="outline"></div></aside></div>
+<dialog id="finder"><button id="close">关闭</button><b id="heading">搜索文档</b><input id="query" placeholder="试试 boxes.json 或 联合推理" aria-label="输入要查找的内容"><div id="results"></div></dialog>
+<script>
+const $=x=>document.getElementById(x), all=x=>Array.from(document.querySelectorAll(x)), nav=document.querySelector('nav');
+let active,chapters=[];
+const pages=all('nav a');
+for (const [i,link] of pages.entries()){
+ const page=$(link.hash.slice(1)),bar=document.createElement('div');
+ bar.className='pager';
+ for (const [next,label] of [[pages[i-1],'上一页'],[pages[i+1],'下一页']]){
+  if(!next)continue;
+  const a=document.createElement('a');a.href=next.hash;
+  a.textContent=label+' · '+next.textContent;bar.append(a)
+ }
+ page.append(bar)
+}
+function show(){
+let [slug,seq]=location.hash.slice(1).split('-');
+slug=({about:'index',setup:'start',lesson:'index',practice:'readout',detect:'start',coordinates:'examples',export:'examples',drawing:'examples',video:'joint',statistics:'evaluate',extend:'train',evidence:'sources'})[slug]||slug;
+active=$(slug)?.tagName==='ARTICLE'?$(slug):$('index');
+for(const v of all('video'))v.pause();
+for(const a of all('article'))a.hidden=a!==active;
+for(const a of all('nav a'))a.classList.toggle('active',a.hash==='#'+active.id);
+nav.classList.remove('open');
+const selected=nav.querySelector('.active');if(selected&&(selected.offsetTop>nav.scrollTop+nav.clientHeight-56||selected.offsetTop<nav.scrollTop))nav.scrollTop=selected.offsetTop-180;
+document.title=active.querySelector('h1').innerText+' · 叶片检测手册';
+chapters=Array.from(active.querySelectorAll('h2'));$('outline').replaceChildren();
+for(const h of chapters){const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;$('outline').append(a)}
+const h=chapters.find(h=>h.id===slug+'-'+seq);if(h)h.scrollIntoView();else window.scrollTo(0,0);highlight()
+}
+function highlight(){let n=chapters.filter(h=>h.getBoundingClientRect().top<=130).length-1;all('#outline a').forEach((a,i)=>a.classList.toggle('here',n===i))}
+function search(guide=false){$('heading').textContent=guide?'本页导读':'搜索文档';$('query').hidden=guide;$('query').value='';$('finder').showModal();results(guide);if(!guide)$('query').focus()}
+function results(guide){const text=$('query').value.trim().toLowerCase();$('results').replaceChildren();
+for(const n of guide?chapters:all('article')){
+const s=n.textContent.replace(/\s+/g,' '),at=s.toLowerCase().indexOf(text);if(at<0)continue;
+const a=document.createElement('a');a.href='#'+n.id;a.textContent=guide?n.textContent:n.querySelector('h1').textContent;
+if(!guide){const sub=document.createElement('small');sub.textContent=s.slice(Math.max(0,at-16),at+44);a.append(sub)}a.onclick=()=>$('finder').close();$('results').append(a)}
+if(!$('results').childNodes.length)$('results').textContent='未找到相关章节，请换个关键词。'}
+$('query').oninput=()=>results(false);$('guide').onclick=()=>search(true);$('search').onclick=()=>search(false);$('close').onclick=()=>$('finder').close();
+$('theme').onclick=()=>{$('theme').textContent=document.documentElement.classList.toggle('dark')?'浅色':'深色'};
+$('menu').onclick=()=>nav.classList.toggle('open');nav.onclick=()=>nav.classList.remove('open');
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!$('finder').open)search(false)}if(e.key==='Escape')nav.classList.remove('open')});
+for(const pre of all('pre')){
+ const root=document.createElement('div'),b=document.createElement('button');root.className='snippet';b.textContent='复制';pre.before(root);root.append(pre,b);
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(pre.textContent.trimEnd());b.textContent='已复制'}catch{let r=document.createRange();r.selectNodeContents(pre);let s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='请按 Ctrl+C'}setTimeout(()=>b.textContent='复制',2400)}}
+window.addEventListener('hashchange',show);window.addEventListener('scroll',highlight,{passive:true});show()
+</script></html>

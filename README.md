@@ -1,5 +1,8 @@
 # Wind Turbine Blade Defect Detection
 
+[在线手册](https://ljonjon.github.io/Wind-Turbine-Blade-Defect-Detection/)
+
+
 两阶段风力发电机叶片缺陷检测项目。第一阶段使用 YOLO11 定位六类缺陷，第二阶段使用 ConvNeXt-Base 对 Erosion 进行二分类精炼。
 
 > 训练日志目录 `run/` 为空，未找到 `results.csv`、`args.yaml` 或混淆矩阵原始文件。以下指标均来自可核实的模型文件或独立测试集复评，详细说明见 [METRICS.md](METRICS.md)。

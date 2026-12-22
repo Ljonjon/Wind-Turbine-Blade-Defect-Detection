@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>矩形框练习 · 叶片检测手册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:#263348;background:white}main{border:1px solid #dfe4ec;border-radius:12px;overflow:hidden}.bar,.bottom,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.bar,.bottom{padding:14px 17px}.bar{border-bottom:1px solid #e2e6ef}.bottom{border-top:1px solid #e2e6ef}.grid{display:grid;grid-template-columns:1.22fr 1fr}.plot{position:relative;min-width:0;background:#f7f9fc;padding:14px;display:flex;flex-direction:column;justify-content:center}svg{width:100%;display:block;max-height:334px}small{font-size:13px;color:#606c80}button,.btn{background:#fff;cursor:pointer;border:1px solid #cbd5e4;color:#2458b5;font:inherit;font-size:14px;border-radius:6px;padding:6px 11px}button:hover,.btn:hover{background:#edf4ff}.primary{color:white;background:#285cc3;border-color:#285cc3}.primary:hover{background:#14449e}aside{padding:16px;min-width:0}input[type=range]{width:100%;margin:15px 0 10px;accent-color:#2863ce}#status{color:#2356b3;font-size:14px;min-height:45px}#message{overflow-wrap:anywhere;max-width:100%;font-size:13px}#message[role=alert]{color:#ab391d}#kind{font-weight:600;background:#eaf1fd;color:#2e59a7;padding:3px 9px;border-radius:5px;font-size:13px}select{width:100%;font:inherit;padding:7px;border-radius:6px;border:1px solid #cbd5e4;background:white;color:inherit;margin-top:7px}dl{display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:14px;margin:14px 0 0;font-variant-numeric:tabular-nums}dt{color:#5f697b}dd{margin:0;text-align:right;overflow-wrap:anywhere;min-width:0}#cut{font-size:22px;color:#265fc3;font-variant-numeric:tabular-nums}#file{max-width:100%}.buttons{display:flex;flex-wrap:wrap;gap:8px}button:focus-visible,select:focus-visible{outline:3px solid #81b3f9}p{margin:6px 0}#size{margin-top:8px;text-align:center} @media(max-width:540px){.grid{grid-template-columns:1fr}.plot svg{height:232px}.bar,.bottom,aside{padding:12px}#status{min-height:0}.plot{padding:8px}dl{gap:3px 10px;margin-top:8px}input[type=range]{margin:8px 0}#kind{font-size:12px}}
+@media(prefers-color-scheme:dark){body{background:#202127;color:#e4e8f2}main,.bar,.bottom{border-color:#42434b}select{background:#272833}dt,small{color:#b7c0ce}#cut,#status{color:#a1c4ff}.plot small{color:#425474}#message[role=alert]{color:#f79b81}}
+</style>
+<main>
+<div class="bar"><span id="kind">教学坐标</span><div class="buttons"><button id="load">导入 boxes.json</button><input type="file" hidden id="file" accept=".json,application/json"><button id="reset">恢复示例</button></div></div>
+<div class="grid">
+<div class="plot"><svg id="plot" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="矩形框在图像坐标中的位置"></svg><small id="size"></small></div>
+<aside>
+<div class="row"><label for="limit">保留分数 ≥</label><b id="cut">0.25</b></div>
+<input id="limit" type="range" min="0" max="100" value="25" step="1">
+<div class="row"><button id="keep">试 0.83</button><button id="hide">试 0.84</button></div>
+<p aria-live="polite" id="status"></p>
+<label for="pick">查看一个框</label><select id="pick"></select>
+<dl><dt>左上角</dt><dd id="p1">—</dd><dt>右下角</dt><dd id="p2">—</dd><dt>宽 × 高</dt><dd id="wh">—</dd></dl>
+</aside></div>
+<div class="bottom"><small id="message">只读取本地文件，坐标图不含原照片。</small><div class="buttons"><button id="svgSave">保存 SVG</button><button class="primary" id="csvSave">导出 CSV</button></div></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const names=['corrosion','crack','oil leakage','pin hole','surface damage'];
+const demo={demo:true,image:'teaching-example.jpg',height_width:[640,640],count:1,boxes:[{class_id:2,name:'oil leakage',confidence:0.83,xyxy:[100,120,260,200]}]};
+function validate(d){
+ if(!d||typeof d.image!=='string'||!d.image.trim()||/^[=+@-]/.test(d.image.trimStart())||/[\t\r\n]/.test(d.image)||('demo' in d&&typeof d.demo!=='boolean'))throw Error('请检查 image 和 demo 字段');
+ if(!Array.isArray(d.height_width)||d.height_width.length!==2||!d.height_width.every(n=>Number.isInteger(n)&&n>0&&n<=1000000))throw Error('height_width 应为正整数的高和宽');
+ if(!Array.isArray(d.boxes)||d.count!==d.boxes.length||d.count>5000)throw Error('请核对 count，最多显示 5000 个框');
+ const [h,w]=d.height_width;
+ for(const b of d.boxes){
+  if(!b||!Number.isInteger(b.class_id)||b.class_id<0||b.class_id>=5||names[b.class_id]!==b.name)throw Error('类别名称或顺序不符');
+  if(!Number.isFinite(b.confidence)||b.confidence<0||b.confidence>1)throw Error('分数应在 0 到 1 之间');
+  if(!Array.isArray(b.xyxy)||b.xyxy.length!==4||!b.xyxy.every(Number.isFinite))throw Error('xyxy 需要四个数');
+  const [a,c,x,y]=b.xyxy;if(!(0<=a&&a<x&&x<=w&&0<=c&&c<y&&y<=h))throw Error('坐标越界或两个角顺序有误');
+ }
+ return d;
+}
+function filtered(d,limit){return d.boxes.filter(b=>b.confidence>=limit)}
+function csv(d,rows){
+ const lines=[['source','image','class_id','name','confidence','xmin','ymin','xmax','ymax','width','height']];
+ for(const b of rows){const [x,y,u,v]=b.xyxy;lines.push([d.demo?'teaching-example':'unverified-input',d.image,b.class_id,b.name,b.confidence,x,y,u,v,u-x,v-y])}
+ return '\ufeff'+lines.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
+}
+let data=demo,rows=[];
+const fmt=x=>Number(x.toFixed(3));
+function draw(){
+ const [h,w]=data.height_width,m=Math.max(w,h)/640,chosen=rows[Number($('pick').value)],p=$('plot');
+ p.setAttribute('viewBox',[-45*m,-40*m,w+90*m,h+95*m].join(' '));
+ let markup='<rect x="0" y="0" width="'+w+'" height="'+h+'" fill="white" stroke="#a8b8cd" stroke-width="'+2*m+'"/>';
+ for(let i=0;i<=8;i++){
+ const x=i*w/8,y=i*h/8;
+ markup+='<path d="M '+x+' 0 V '+h+' M 0 '+y+' H '+w+'" fill="none" stroke="#dbe5f0" stroke-width="'+1.2*m+'"/>';
+ if(i%2===0)markup+='<g font-family="sans-serif" font-size="'+21*m+'" fill="#596b81"><text text-anchor="middle" x="'+x+'" y="'+(-11*m)+'">'+fmt(x)+'</text><text text-anchor="end" x="'+(-6*m)+'" y="'+(y+6*m)+'">'+fmt(y)+'</text></g>';
+ }
+ for(const b of rows){const [x,y,u,v]=b.xyxy,active=b===chosen;
+ markup+='<rect x="'+x+'" y="'+y+'" width="'+(u-x)+'" height="'+(v-y)+'" fill="'+(active?'#3275ef':'#94a3b8')+'" fill-opacity=".14" stroke="'+(active?'#1b5acc':'#72839c')+'" stroke-width="'+m*(active?5:2)+'"/>'}
+ if(chosen){
+ const [x,y,u,v]=chosen.xyxy;
+ markup+='<g fill="#1955b8"><circle cx="'+x+'" cy="'+y+'" r="'+7*m+'"/><circle cx="'+u+'" cy="'+v+'" r="'+7*m+'"/><text x="'+Math.max(0,Math.min(x,w-225*m))+'" y="'+(y>36*m?y-16*m:y+26*m)+'" font-size="'+24*m+'" font-family="sans-serif" font-weight="bold">'+chosen.name+' '+fmt(chosen.confidence)+'</text></g>';
+ $('p1').textContent=fmt(x)+', '+fmt(y);$('p2').textContent=fmt(u)+', '+fmt(v);$('wh').textContent=fmt(u-x)+' × '+fmt(v-y)
+ }else for(const id of ['p1','p2','wh'])$(id).textContent='—';
+ p.innerHTML=markup+'<text x="0" y="'+(h+36*m)+'" font-family="sans-serif" fill="#4e6581" font-size="'+20*m+'">'+(data.demo?'DEMO':'IMPORTED')+' / '+rows.length+' BOXES</text>';
+ $('size').textContent=w+' × '+h+' 像素 · 原点在左上角';
+}
+function update(){
+ const limit=Number($('limit').value)/100;
+ $('cut').textContent=limit.toFixed(2);$('kind').textContent=data.demo?'教学坐标 · 无真实预测':'本地导入 · 来源未核验';
+ rows=filtered(data,limit);
+ $('status').textContent='保留 '+rows.length+' / '+data.count+' 个框。'+(rows.length?'':'没有框达到门槛。');
+ $('pick').replaceChildren();
+ rows.forEach((b,i)=>$('pick').add(new Option((i+1)+' · '+b.name+' '+fmt(b.confidence),String(i))));
+ if(!rows.length)$('pick').add(new Option('暂无保留框',''));
+ $('pick').disabled=!rows.length;draw();
+}
+function setCut(t){$('limit').value=t;update()}
+$('keep').onclick=()=>setCut(83);$('hide').onclick=()=>setCut(84);$('pick').onchange=draw;$('limit').oninput=update;
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ const f=$('file').files[0];if(!f)return;
+ try{if(f.size>2000000)throw Error('请选择小于 2 MB 的 JSON');
+ data=validate(JSON.parse((await f.text()).replace(/^\uFEFF/,'')));
+ $('message').removeAttribute('role');$('message').textContent=data.image;setCut(0)
+ }catch(e){$('message').setAttribute('role','alert');$('message').textContent='导入失败，保留原图。'+(e instanceof SyntaxError?'请检查 JSON 格式':e.message)}
+ $('file').value='';
+}
+$('reset').onclick=()=>{data=demo;$('message').removeAttribute('role');$('message').textContent='只读取本地文件，坐标图不含原照片。';setCut(25)};
+function save(name,text,mime){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('csvSave').onclick=()=>save('boxes.csv',csv(data,rows),'text/csv;charset=utf-8');
+$('svgSave').onclick=()=>save('coordinates.svg',new XMLSerializer().serializeToString($('plot')),'image/svg+xml');
+update()
+</script></html>

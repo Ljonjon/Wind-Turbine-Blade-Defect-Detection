@@ -1,0 +1,15 @@
+{
+  "name": "blade-docs-private",
+  "private": true,
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vite preview --outDir docs/.vitepress/dist --host 127.0.0.1 --strictPort"
+  },
+  "devDependencies": {
+    "vite": "5.4.21",
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.0",
+    "marked": "17.0.5"
+  }
+}
